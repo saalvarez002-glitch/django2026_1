@@ -1,0 +1,47 @@
+{% extends 'todo/layout.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+    <h1 class="page-title">Lista de Tarea</h1>
+    <a href="{% url 'agregar' %}" class="btn btn-primary mb-3">
+        <i class="bi bi-plus-circle"></i> Nueva Tarea
+    </a>
+</div>
+
+<ul class="nav nav-tabs" id="tareaTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="ui-tab" data-bs-toggle="tab" data-bs-target="#ui" type="button" role="tab">
+            Urgente e Importante
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="uni-tab" data-bs-toggle="tab" data-bs-target="#uni" type="button" role="tab">
+            Urgente, No Importante
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="nui-tab" data-bs-toggle="tab" data-bs-target="#nui" type="button" role="tab">
+            No Urgente, Importante
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="nuni-tab" data-bs-toggle="tab" data-bs-target="#nuni" type="button" role="tab">
+            No Urgente, No Importante
+        </button>
+    </li>
+</ul>
+
+<div class="tab-content pt-3" id="tareaTabsContent">
+    <div class="tab-pane fade show active" id="ui" role="tabpanel">
+        {% include 'todo/_tarea_lista.html' with tareas=urgente_importante %}
+    </div>
+    <div class="tab-pane fade" id="uni" role="tabpanel">
+        {% include 'todo/_tarea_lista.html' with tareas=urgente_no_importante %}
+    </div>
+    <div class="tab-pane fade" id="nui" role="tabpanel">
+        {% include 'todo/_tarea_lista.html' with tareas=no_urgente_importante %}
+    </div>
+    <div class="tab-pane fade" id="nuni" role="tabpanel">
+        {% include 'todo/_tarea_lista.html' with tareas=no_urgente_no_importante %}
+    </div>
+</div>
+{% endblock %}

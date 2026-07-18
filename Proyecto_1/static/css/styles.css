@@ -1,0 +1,100 @@
+
+:root {
+    --primary: #4361EE;
+    --primary-dark: #3049C7;
+    --accent: #4CC9F0;
+    --success: #06D6A0;
+    --danger: #EF476F;
+    --bg-light: #F5F7FB;
+    --text-dark: #22223B;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    font-family: 'Poppins', sans-serif;
+}
+
+
+.navbar {
+    background-color: var(--primary) !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.navbar-brand, .navbar .nav-link {
+    color: #fff !important;
+}
+
+.task-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    margin-bottom: 12px;
+    transition: transform 0.15s ease;
+}
+
+.task-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.btn-editar {
+    background-color: var(--accent);
+    color: #fff;
+    border: none;
+}
+
+.btn-eliminar {
+    background-color: var(--danger);
+    color: #fff;
+    border: none;
+}
+
+.form-card {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    background: #fff;
+}
+
+.page-title {
+    color: var(--primary-dark);
+    font-weight: 700;
+    margin: 30px 0;
+}
+
+.nav-tabs {
+    border-bottom: 2px solid var(--primary);
+}
+
+.nav-tabs .nav-link {
+    color: var(--text-dark);
+    font-weight: 500;
+    border: none;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+}
+
+.nav-tabs .nav-link:hover {
+    border-color: transparent;
+    color: var(--primary);
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--primary);
+    background-color: transparent;
+    border-bottom: 3px solid var(--primary);
+    font-weight: 700;
+}

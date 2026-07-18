@@ -1,0 +1,19 @@
+{% if tareas %}
+    {% for tarea in tareas %}
+    <div class="card task-card">
+        <div class="card-body d-flex justify-content-between align-items-center">
+            <span class="fs-5">{{ tarea }}</span>
+            <div>
+                <a href="{% url 'editar' tarea.id %}" class="btn btn-editar btn-sm">
+                    <i class="bi bi-pencil-square"></i> Editar
+                </a>
+                <a href="{% url 'eliminar' tarea.id %}" class="btn btn-eliminar btn-sm">
+                    <i class="bi bi-trash"></i> Eliminar
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="alert alert-info">No hay tareas en esta categoría.</div>
+{% endif %}
